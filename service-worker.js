@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'brawl-teletubisie-shell-v1';
+const CACHE_NAME = 'brawl-teletubisie-shell-v2';
 const APP_URL = new URL('./', self.registration.scope).href;
 
 async function fetchFresh(url, headers) {
@@ -11,6 +11,14 @@ async function fetchFresh(url, headers) {
     credentials: 'same-origin',
     headers: headers || {}
   });
+}
+
+function pageCacheKey(requestUrl) {
+  const url = new URL(requestUrl);
+  const root = new URL(APP_URL);
+  if (url.origin === root.origin && (url.pathname === root.pathname || url.pathname === root.pathname + 'index.html')) return APP_URL;
+  url.search = '';
+  return url.href;
 }
 
 self.addEventListener('install', event => {
@@ -39,16 +47,14 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || request.mode !== 'navigate' || requestUrl.origin !== self.location.origin) return;
 
   event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cacheKey = pageCacheKey(request.url);
     try {
       const response = await fetchFresh(request.url, request.headers);
-      if (response.ok) {
-        const cache = await caches.open(CACHE_NAME);
-        await cache.put(APP_URL, response.clone());
-      }
+      if (response.ok) await cache.put(cacheKey, response.clone());
       return response;
     } catch (error) {
-      const cache = await caches.open(CACHE_NAME);
-      return await cache.match(APP_URL) || Response.error();
+      return await cache.match(cacheKey) || await cache.match(APP_URL) || Response.error();
     }
   })());
 });
