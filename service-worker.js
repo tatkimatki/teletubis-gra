@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'brawl-teletubisie-shell-v2';
+const CACHE_NAME = 'brawl-teletubisie-shell-v3';
 const APP_URL = new URL('./', self.registration.scope).href;
 
 async function fetchFresh(url, headers) {
