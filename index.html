@@ -350,7 +350,7 @@ function drawTeletubbyCanvas(x,y,id,scale,face,bounce,skinColor){
  else if(id==='dipsi'){ctx.fillStyle='#202020';ctx.beginPath();ctx.arc(0,-58*s,4*s,0,Math.PI*2);ctx.fill()}
  else if(id==='lala'){ctx.strokeStyle=b.c;ctx.lineWidth=5*s;ctx.beginPath();ctx.arc(0,-59*s,6*s,Math.PI,Math.PI*2);ctx.stroke()}
  else if(id==='pou'){ctx.strokeStyle=b.c;ctx.lineWidth=5*s;ctx.beginPath();ctx.arc(0,-59*s,6*s,0,Math.PI*2);ctx.stroke()}
- else if(id==='mimi'){ctx.fillStyle='#ff69b4';ctx.beginPath();ctx.arc(0,-57*s,6*s,0,Math.PI*2);ctx.fill()}
+ else if(id==='mimi'){ctx.fillStyle=b.c;ctx.beginPath();ctx.arc(0,-57*s,6*s,0,Math.PI*2);ctx.fill()}
  // Ekran na brzuchu: wypukły, z jasną krawędzią.
  if(id==='dipsi'&&skinColor==='#168447'){ctx.strokeStyle='#f3d774';ctx.lineWidth=2*s;ctx.beginPath();ctx.moveTo(-13*s,4*s);ctx.quadraticCurveTo(0,10*s,13*s,4*s);ctx.moveTo(-14*s,15*s);ctx.quadraticCurveTo(0,21*s,14*s,15*s);ctx.stroke();ctx.fillStyle='#d83346';ctx.beginPath();ctx.arc(-11*s,9*s,3*s,0,Math.PI*2);ctx.arc(9*s,7*s,3*s,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffe06b';ctx.beginPath();ctx.arc(0,18*s,3*s,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffe36e';ctx.beginPath();ctx.moveTo(0,-49*s);ctx.lineTo(-4*s,-42*s);ctx.lineTo(4*s,-42*s);ctx.closePath();ctx.fill()}
  var screenG=ctx.createLinearGradient(-12*s,5*s,12*s,22*s);screenG.addColorStop(0,'#e8e8d8');screenG.addColorStop(.45,'#b6b8a8');screenG.addColorStop(1,'#777d78');ctx.fillStyle=screenG;ctx.beginPath();ctx.roundRect(-12*s,7*s,24*s,16*s,4*s);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=1.5*s;ctx.stroke();
